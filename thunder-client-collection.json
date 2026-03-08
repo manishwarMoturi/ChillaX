@@ -1,0 +1,249 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Student Management System",
+  "collectionId": "sms_collection",
+  "dateExported": "2026-03-07T13:00:00.000Z",
+  "version": "1.0",
+  "folders": [
+    {
+      "id": "health_folder",
+      "name": "Health Check",
+      "containerId": "",
+      "created": "2026-03-07T13:00:00.000Z"
+    },
+    {
+      "id": "students_folder",
+      "name": "Students API",
+      "containerId": "",
+      "created": "2026-03-07T13:00:00.000Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "req_health",
+      "name": "Health Check",
+      "url": "http://localhost:5000/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "health_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_create_student",
+      "name": "Create Student - Success",
+      "url": "http://localhost:5000/api/students",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"rollNo\": \"CS2024001\",\n  \"department\": \"Computer Science\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_create_student_validation",
+      "name": "Create Student - Validation Error",
+      "url": "http://localhost:5000/api/students",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"\",\n  \"rollNo\": \"CS2024002\",\n  \"department\": \"IT\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_create_student_duplicate",
+      "name": "Create Student - Duplicate RollNo",
+      "url": "http://localhost:5000/api/students",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Bob Smith\",\n  \"rollNo\": \"CS2024001\",\n  \"department\": \"Computer Science\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_get_all_students",
+      "name": "Get All Students",
+      "url": "http://localhost:5000/api/students",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_get_student_by_id",
+      "name": "Get Student By ID",
+      "url": "http://localhost:5000/api/students/{{studentId}}",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_get_student_not_found",
+      "name": "Get Student By ID - Not Found",
+      "url": "http://localhost:5000/api/students/507f1f77bcf86cd799439011",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_delete_student",
+      "name": "Delete Student",
+      "url": "http://localhost:5000/api/students/{{studentId}}",
+      "method": "DELETE",
+      "sortNum": 80000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_search_by_name",
+      "name": "Search Students by Name",
+      "url": "http://localhost:5000/api/students?search=sai",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_search_by_rollno",
+      "name": "Search Students by Roll Number",
+      "url": "http://localhost:5000/api/students?search=101",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_filter_by_department",
+      "name": "Filter by Department",
+      "url": "http://localhost:5000/api/students?department=ECE",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_search_and_filter",
+      "name": "Search + Filter Combined",
+      "url": "http://localhost:5000/api/students?search=sai&department=CSE",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_pagination",
+      "name": "Pagination - Page 1",
+      "url": "http://localhost:5000/api/students?page=1&limit=5",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    },
+    {
+      "id": "req_search_with_pagination",
+      "name": "Search with Pagination",
+      "url": "http://localhost:5000/api/students?search=sai&page=1&limit=2",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-03-07T13:00:00.000Z",
+      "modified": "2026-03-07T13:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "students_folder",
+      "colId": "sms_collection"
+    }
+  ]
+}
